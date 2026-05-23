@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Bairagi Production — Camera Rental</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #e8c96a;
+  --gold-light: #f5dfa0;
+  --gold-dark: #b8952a;
+  --cream: #f0ead8;
+  --ink: #000000;
+  --ink-soft: #0a0a0a;
+  --ink-muted: #6b6050;
+  --border: rgba(232,201,106,0.18);
+  --border-strong: rgba(232,201,106,0.45);
+  --surface: rgba(255,255,255,0.03);
+  --surface-hover: rgba(255,255,255,0.06);
+  --red: #c0392b;
+  --green: #25a244;
+  --wa: #25D366;
+  --blue: #c9922a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background: var(--ink);
+  color: var(--cream);
+  font-family: 'Rajdhani', sans-serif;
+  min-height: 100vh;
+  padding: 0;
+}
+
+/* ── HERO HEADER ── */
+.site-header {
+  text-align: center;
+  padding: 40px 20px 32px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+}
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 29px, rgba(232,201,106,0.04) 30px),
+    repeating-linear-gradient(90deg, transparent, transparent 29px, rgba(232,201,106,0.04) 30px);
+  pointer-events: none;
+}
+.site-header::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 340px; height: 340px;
+  border-radius: 50%;
+  border: 1px solid rgba(232,201,106,0.08);
+  box-shadow:
+    0 0 0 30px rgba(232,201,106,0.03),
+    0 0 0 60px rgba(232,201,106,0.02),
+    0 0 0 100px rgba(232,201,106,0.01);
+  pointer-events: none;
+}
+.brand-name {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(28px, 7vw, 52px);
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+.brand-sub {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(10px, 2.5vw, 14px);
+  letter-spacing: 0.4em;
+  color: var(--gold-light);
+  margin-top: 6px;
+  opacity: 0.9;
+}
+.brand-contact {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--gold-dark);
+  letter-spacing: 0.1em;
+}
+
+/* ── LAYOUT ── */
+.container { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
+
+/* ── TABS ── */
+.tabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.tab-btn {
+  padding: 10px 22px;
+  background: none;
+  border: none;
+  color: var(--ink-muted);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  text-transform: uppercase;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.2s;
+}
+.tab-btn:hover { color: var(--gold-light); }
+.tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* ── PANELS ── */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.panel-title {
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── SCRIPT URL SETUP ── */
+.setup-banner {
+  background: rgba(232,201,106,0.08);
+  border: 1px solid var(--gold-dark);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: var(--cream);
+  line-height: 1.7;
+}
+.setup-banner strong { color: var(--gold); display: block; margin-bottom: 6px; font-size: 14px; }
+.setup-banner input {
+  width: 100%;
+  margin-top: 10px;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid var(--border-strong);
+  color: var(--cream);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 13px;
+}
+.setup-banner input:focus { outline: none; border-color: var(--gold); }
+.setup-banner .save-url-btn {
+  margin-top: 8px;
+  padding: 8px 18px;
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  border-radius: 7px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+}
+.setup-banner .save-url-btn:hover { background: var(--gold-light); }
+.url-status { display: inline-block; margin-left: 10px; font-size: 12px; }
+.url-ok { color: var(--green); }
+.url-missing { color: #e67e22; }
+
+/* ── FORM ELEMENTS ── */
+.field { margin-bottom: 14px; }
+.field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold-dark);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
+.row .field { flex: 1; min-width: 140px; }
+
+input[type=text], input[type=number], input[type=date], textarea {
+  width: 100%;
+  background: rgba(0,0,0,0.35);
+  border: 1px solid var(--border-strong);
+  color: var(--cream);
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 15px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(232,201,106,0.1);
+}
+input::placeholder { color: rgba(245,240,232,0.25); font-size: 13px; }
+
+/* ── ITEM ROWS ── */
+.items-container { margin-bottom: 12px; }
+.item-row {
+  display: grid;
+  grid-template-columns: 2fr 60px 90px 36px;
+  gap: 8px;
+  align-items: center;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  transition: border-color 0.2s;
+}
+.item-row:hover { border-color: var(--border-strong); }
+.item-row input { background: transparent; border: none; padding: 4px 2px; font-size: 14px; }
+.item-row input:focus { box-shadow: none; border-bottom: 1px solid var(--gold); border-radius: 0; }
+.col-label { font-size: 10px; color: var(--gold-dark); letter-spacing: 0.1em; text-align: center; }
+.remove-btn {
+  background: none;
+  border: 1px solid rgba(192,57,43,0.4);
+  color: var(--red);
+  border-radius: 6px;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.remove-btn:hover { background: rgba(192,57,43,0.15); }
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 20px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.btn-ghost {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--cream);
+}
+.btn-ghost:hover { background: var(--surface-hover); border-color: var(--gold); }
+.btn-gold {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--gold);
+}
+.btn-gold:hover { background: var(--gold-light); }
+.btn-wa { background: var(--wa); color: #fff; border-color: var(--wa); }
+.btn-wa:hover { opacity: 0.9; }
+.btn-blue { background: #b8952a; color: #fff; border-color: #b8952a; }
+.btn-blue:hover { opacity: 0.9; }
+.btn-red { background: none; border-color: var(--red); color: var(--red); }
+.btn-red:hover { background: rgba(192,57,43,0.12); }
+.btn-green { background: var(--green); color: #fff; border-color: var(--green); }
+.btn-green:hover { opacity: 0.9; }
+.btn-full { width: 100%; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+/* ── TOTAL PILL ── */
+.total-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(232,201,106,0.07);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-top: 16px;
+}
+.total-label { font-size: 12px; color: var(--gold-dark); letter-spacing: 0.12em; text-transform: uppercase; }
+.total-amount { font-family: 'Cinzel', serif; font-size: 22px; color: var(--gold); font-weight: 700; }
+
+/* ── SHEET SAVE STATUS ── */
+.sheet-status {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  display: none;
+}
+.sheet-status.saving { background: rgba(232,201,106,0.1); border: 1px solid var(--gold-dark); color: var(--gold); display: block; }
+.sheet-status.saved  { background: rgba(37,162,68,0.1); border: 1px solid var(--green); color: #4ecf74; display: block; }
+.sheet-status.failed { background: rgba(192,57,43,0.1); border: 1px solid var(--red); color: #e07060; display: block; }
+
+/* ── HISTORY ── */
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: 8px;
+  margin-bottom: 10px;
+  background: var(--surface);
+  transition: border-color 0.2s;
+}
+.history-item:hover { border-left-color: var(--gold-light); border-color: var(--border-strong); }
+.hist-name { font-weight: 700; font-size: 15px; color: var(--cream); }
+.hist-meta { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+.hist-total { font-family: 'Cinzel', serif; font-size: 16px; color: var(--gold); font-weight: 700; margin-bottom: 8px; text-align: right; }
+.hist-btns { display: flex; gap: 6px; justify-content: flex-end; }
+
+/* ── PHOTO PREVIEW ── */
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 8px; margin-top: 12px; }
+.photo-thumb {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.photo-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.photo-thumb .del-photo {
+  position: absolute; top: 3px; right: 3px;
+  background: rgba(0,0,0,0.7);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 20px; height: 20px;
+  font-size: 11px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ── ACTION BAR ── */
+#action-bar { display: none; margin-top: 20px; }
+
+/* ── EMPTY STATE ── */
+.empty { text-align: center; padding: 30px; color: var(--ink-muted); font-size: 14px; }
+
+/* ── CAMERA MODAL ── */
+#camera-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+#camera-modal video {
+  width: 100%;
+  max-width: 500px;
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+}
+.cam-btns { display: flex; gap: 12px; }
+
+/* ══════════════════════════════════════════
+   INVOICE PRINTABLE
+══════════════════════════════════════════ */
+#invoice-printable {
+  display: none;
+  background: #fff;
+  color: #071f0e;
+  width: 210mm;
+  min-height: 297mm;
+  margin: 30px auto 0;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.inv-hero {
+  width: 100%;
+  height: 85mm;
+  background: linear-gradient(160deg, #080706 0%, #151210 55%, #1a1510 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.inv-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(45deg, transparent, transparent 30px, rgba(232,201,106,0.04) 31px);
+}
+.inv-hero-brand {
+  font-family: 'Cinzel', serif;
+  font-size: 68px;
+  font-weight: 900;
+  color: #e8c96a;
+  line-height: 0.9;
+  position: relative;
+  text-shadow: 0 0 40px rgba(232,201,106,0.3);
+}
+.inv-hero-sub {
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  letter-spacing: 0.45em;
+  color: rgba(255,255,255,0.7);
+  margin-top: 10px;
+  position: relative;
+}
+.inv-hero-contact {
+  font-size: 15px;
+  color: #f5dfa0;
+  margin-top: 12px;
+  letter-spacing: 0.08em;
+  position: relative;
+}
+
+.inv-body { padding: 28px 40px; }
+
+.inv-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+.inv-info-left .label, .inv-info-right .label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #8a7040; margin-bottom: 3px; }
+.inv-info-left .val { font-size: 20px; font-weight: 700; color: #1a1208; }
+.inv-info-left .sub { font-size: 13px; color: #6a5028; }
+.inv-info-right { text-align: right; font-size: 13px; color: #4a3a18; line-height: 1.7; }
+
+.inv-bill-no {
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  color: #b8952a;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-top: 4px;
+}
+
+.inv-divider { height: 2px; background: linear-gradient(90deg, #e8c96a, #b8952a, #e8c96a); margin: 16px 0; }
+
+.inv-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+.inv-table thead tr { background: #0f0d0b; }
+.inv-table th { color: #e8c96a; padding: 10px 12px; text-align: left; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+.inv-table td { padding: 10px 12px; border-bottom: 1px solid #e8dfc8; color: #1a1208; font-weight: 600; }
+.inv-table tbody tr:hover { background: #faf6ee; }
+
+.inv-total-block { text-align: right; margin-top: 16px; }
+.inv-total-box {
+  display: inline-block;
+  border: 2.5px solid #b8952a;
+  padding: 10px 30px;
+  font-family: 'Cinzel', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #071f0e;
+}
+
+.inv-tc { margin-top: 28px; padding-top: 16px; border-top: 1.5px solid #e8d9b0; font-size: 11.5px; line-height: 1.7; color: #4a3a1a; }
+.inv-tc strong { color: #1a1208; font-size: 13px; display: block; margin-bottom: 6px; }
+
+.inv-photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 20px; }
+.inv-photos img { width: 100%; height: auto; border: 1px solid #ddd; border-radius: 4px; }
+
+.inv-footer { text-align: center; margin-top: 30px; padding-bottom: 20px; }
+.inv-thankyou { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-style: italic; color: #b8952a; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .item-row { grid-template-columns: 1fr 50px 80px 32px; }
+  .btn-row { flex-direction: column; }
+  #invoice-printable { transform: scale(0.38); transform-origin: top left; margin-left: -31%; margin-bottom: -150%; }
+}
+#sparkle-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.container, header.site-header {
+  position: relative;
+  z-index: 1;
+}
+body::after {
+  content: '';
+  position: fixed;
+  top: -80px; right: -80px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,201,106,0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+</style>
+</head>
+<body>
+
+<canvas id="sparkle-canvas"></canvas>
+
+<header class="site-header">
+  <div class="brand-name">Bairagi</div>
+  <div class="brand-sub">Camera &amp; Lens Rental</div>
+  <div class="brand-contact">7011257738 &nbsp;·&nbsp; 7011796922</div>
+</header>
+
+<div class="container" id="app">
+
+  <!-- ══ GOOGLE SHEET SETUP BANNER ══ -->
+  <div class="setup-banner" id="setup-banner">
+    <strong>⚙️ Google Sheet Setup — Ek Baar Karo, Hamesha Kaam Karega</strong>
+    Apps Script deploy karne ke baad jo URL mila hai woh neeche paste karo:
+    <input type="text" id="script-url-input" placeholder="https://script.google.com/macros/s/...../exec">
+    <br>
+    <button class="save-url-btn" onclick="saveScriptUrl()">✅ URL Save Karo</button>
+    <span class="url-status" id="url-status"></span>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('bill',this)">New Bill</button>
+    <button class="tab-btn" onclick="switchTab('history',this)">History</button>
+    <button class="tab-btn" onclick="switchTab('settings',this)">Settings</button>
+  </div>
+
+  <!-- ══ TAB: NEW BILL ══ -->
+  <div id="tab-bill">
+
+    <!-- Client Info -->
+    <div class="panel">
+      <div class="panel-title">Client Details</div>
+      <div class="row">
+        <div class="field"><label>Client Name</label><input type="text" id="cName" placeholder="Poora naam likhein"></div>
+        <div class="field"><label>Mobile Number</label><input type="text" id="cPhone" placeholder="10-digit number"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Rent Start Date</label><input type="date" id="sDate" onchange="updateTotal()"></div>
+        <div class="field"><label>Rent End Date</label><input type="date" id="eDate" onchange="updateTotal()"></div>
+      </div>
+    </div>
+
+    <!-- Items -->
+    <div class="panel">
+      <div class="panel-title">Items / Equipment</div>
+      <div style="display:grid;grid-template-columns:2fr 60px 90px 36px;gap:8px;padding:0 12px;margin-bottom:6px">
+        <div class="col-label">ITEM NAME</div>
+        <div class="col-label" style="text-align:center">QTY</div>
+        <div class="col-label" style="text-align:center">RATE/DAY</div>
+        <div></div>
+      </div>
+      <div class="items-container" id="items-list">
+        <div class="item-row">
+          <input type="text" class="i-name" placeholder="e.g. DSLR Camera">
+          <input type="number" class="i-qty" placeholder="1" oninput="updateTotal()">
+          <input type="number" class="i-price" placeholder="0" oninput="updateTotal()">
+          <button class="remove-btn" onclick="removeRow(this)" title="Hatao">✕</button>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-full" onclick="addItem()" style="margin-top:4px">+ Item Add Karein</button>
+      <div class="total-pill" id="total-pill">
+        <div>
+          <div class="total-label">Total Amount</div>
+          <div id="days-info" style="font-size:12px;color:var(--ink-muted);margin-top:2px">— din select karein</div>
+        </div>
+        <div class="total-amount">₹<span id="live-total">0</span></div>
+      </div>
+    </div>
+
+    <!-- Photos -->
+    <div class="panel">
+      <div class="panel-title">Equipment Photos (Optional)</div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" onclick="openCam()">📸 Camera Se Photo</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('galleryInput').click()">📁 Gallery Se Chunein</button>
+        <input type="file" id="galleryInput" hidden accept="image/*" multiple onchange="handleGallery(this)">
+      </div>
+      <div class="photo-grid" id="photo-grid"></div>
+    </div>
+
+    <!-- Generate -->
+    <button class="btn btn-gold btn-full" onclick="generateBill()" style="padding:15px;font-size:15px;letter-spacing:0.12em">
+      📄 Bill Taiyaar Karein
+    </button>
+
+    <!-- Sheet Save Status -->
+    <div class="sheet-status" id="sheet-status"></div>
+
+    <div id="action-bar">
+      <div class="panel" style="margin-top:20px">
+        <div class="panel-title">Invoice Ready — Actions</div>
+        <div class="btn-row">
+          <button class="btn btn-blue" onclick="savePDF()">💾 PDF Download</button>
+          <button class="btn btn-wa" onclick="shareAsPDF()">📤 WhatsApp Share</button>
+          <button class="btn btn-ghost" onclick="clearAll()">🗑 Saaf Karein</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TAB: HISTORY ══ -->
+  <div id="tab-history" style="display:none">
+    <div class="panel">
+      <div class="panel-title">Billing History (Local)</div>
+      <div id="history-list"><div class="empty">Abhi koi bill nahi bana hai</div></div>
+    </div>
+  </div>
+
+  <!-- ══ TAB: SETTINGS ══ -->
+  <div id="tab-settings" style="display:none">
+    <div class="panel">
+      <div class="panel-title">Google Sheet Settings</div>
+      <div class="field">
+        <label>Apps Script URL</label>
+        <input type="text" id="script-url-settings" placeholder="https://script.google.com/macros/s/...../exec">
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-gold" onclick="saveScriptUrlFromSettings()">✅ Save URL</button>
+        <button class="btn btn-ghost" onclick="testConnection()">🔗 Test Connection</button>
+      </div>
+      <div class="sheet-status" id="test-status" style="margin-top:12px"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">Data Management</div>
+      <div class="btn-row">
+        <button class="btn btn-red" onclick="clearHistory()">🗑 Poori History Delete Karo</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- CAMERA MODAL -->
+<div id="camera-modal">
+  <video id="video" autoplay playsinline></video>
+  <div class="cam-btns">
+    <button class="btn btn-gold" onclick="snap()">📸 Snap</button>
+    <button class="btn btn-red" onclick="closeCam()">✕ Band Karein</button>
+  </div>
+</div>
+
+<!-- ══════════ INVOICE PRINTABLE ══════════ -->
+<div id="invoice-printable">
+  <div class="inv-hero">
+    <div class="inv-hero-brand">Bairagi</div>
+    <div class="inv-hero-sub">PRODUCTION</div>
+    <div class="inv-hero-contact">7011257738 &nbsp;&nbsp;·&nbsp;&nbsp; 7011796922</div>
+  </div>
+  <div class="inv-body">
+    <div class="inv-info">
+      <div class="inv-info-left">
+        <div class="label">Invoice To</div>
+        <div class="val" id="res-name"></div>
+        <div class="sub">Ph: <span id="res-phone"></span></div>
+        <div class="inv-bill-no" id="res-bill-no"></div>
+      </div>
+      <div class="inv-info-right">
+        <div><span style="color:#8a7040;font-size:10px;letter-spacing:0.15em">RENTAL PERIOD</span></div>
+        <div><span id="res-start"></span> — <span id="res-end"></span></div>
+        <div><strong><span id="res-days"></span> Din</strong></div>
+        <div style="margin-top:6px;color:#8a7040">Invoice Date: <span id="res-today"></span></div>
+      </div>
+    </div>
+    <div class="inv-divider"></div>
+    <table class="inv-table">
+      <thead><tr><th>Description</th><th>Qty</th><th>Rate/Day</th><th>Days</th><th>Amount</th></tr></thead>
+      <tbody id="res-table"></tbody>
+    </table>
+    <div class="inv-total-block">
+      <div class="inv-total-box">Grand Total = ₹<span id="res-total"></span></div>
+    </div>
+    <div class="inv-tc">
+      <strong>Terms and Conditions:</strong>
+      1. Any issue, malfunction, or defect in the equipment during the rental period is the Client's sole responsibility.<br>
+      2. In case of damage, the Client shall pay full repair or replacement cost as determined by the Company.<br>
+      3. If equipment is sent to a service center for repair, rental charges continue for the entire repair duration without waiver.
+    </div>
+    <div class="inv-photos" id="res-photos"></div>
+    <div class="inv-footer"><div class="inv-thankyou">Thank You</div></div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════
+   CONFIG & STATE
+══════════════════════════════════════════ */
+let SCRIPT_URL = localStorage.getItem('bairagi_script_url') || '';
+let photos = [];
+let cameraStream = null;
+let history = JSON.parse(localStorage.getItem('bairagi_v2') || '[]');
+let invCounter = parseInt(localStorage.getItem('bairagi_inv_counter') || '1001');
+
+window.onload = () => {
+  renderHistory();
+  setTodayDate();
+  checkSetupBanner();
+  // Pre-fill settings tab
+  if (SCRIPT_URL) {
+    document.getElementById('script-url-settings').value = SCRIPT_URL;
+    document.getElementById('script-url-input').value = SCRIPT_URL;
+  }
+};
+
+/* ── URL SETUP ── */
+function checkSetupBanner() {
+  const banner = document.getElementById('setup-banner');
+  const status = document.getElementById('url-status');
+  if (SCRIPT_URL) {
+    banner.style.display = 'none';
+    status.className = 'url-status url-ok';
+    status.textContent = '✅ Connected';
+  } else {
+    banner.style.display = 'block';
+    status.className = 'url-status url-missing';
+    status.textContent = '⚠ URL nahi dala abhi tak';
+  }
+}
+
+function saveScriptUrl() {
+  const val = document.getElementById('script-url-input').value.trim();
+  if (!val || !val.startsWith('https://script.google.com')) {
+    alert('Sahi Apps Script URL daalo (https://script.google.com se shuru hona chahiye)');
+    return;
+  }
+  SCRIPT_URL = val;
+  localStorage.setItem('bairagi_script_url', SCRIPT_URL);
+  document.getElementById('script-url-settings').value = SCRIPT_URL;
+  document.getElementById('url-status').className = 'url-status url-ok';
+  document.getElementById('url-status').textContent = '✅ Save ho gaya!';
+  document.getElementById('setup-banner').style.display = 'none';
+  alert('✅ Google Sheet URL save ho gaya! Ab bills automatically sheet mein save honge.');
+}
+
+function saveScriptUrlFromSettings() {
+  const val = document.getElementById('script-url-settings').value.trim();
+  if (!val || !val.startsWith('https://script.google.com')) {
+    alert('Sahi Apps Script URL daalo');
+    return;
+  }
+  SCRIPT_URL = val;
+  localStorage.setItem('bairagi_script_url', SCRIPT_URL);
+  document.getElementById('script-url-input').value = SCRIPT_URL;
+  showStatus('test-status', 'saved', '✅ URL save ho gaya!');
+}
+
+async function testConnection() {
+  if (!SCRIPT_URL) { showStatus('test-status', 'failed', '❌ Pehle URL save karo'); return; }
+  showStatus('test-status', 'saving', '🔗 Test ho raha hai...');
+  try {
+    const r = await fetch(SCRIPT_URL);
+    const d = await r.json();
+    showStatus('test-status', 'saved', '✅ Connection sahi hai! Apps Script live hai.');
+  } catch(e) {
+    showStatus('test-status', 'failed', '❌ Connection fail hua. URL dobara check karo.');
+  }
+}
+
+/* ── GOOGLE SHEET SAVE ── */
+async function saveToSheet(data) {
+  if (!SCRIPT_URL) {
+    showStatus('sheet-status', 'failed', '⚠ Google Sheet URL nahi dala — Settings mein jao aur URL add karo');
+    return false;
+  }
+  showStatus('sheet-status', 'saving', '☁️ Google Sheet mein save ho raha hai...');
+  try {
+    const response = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors', // required for Apps Script
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    // no-cors means we can't read response, but if no error = success
+    showStatus('sheet-status', 'saved', '✅ Google Sheet mein save ho gaya! Bill No: ' + data.billNo);
+    return true;
+  } catch(e) {
+    showStatus('sheet-status', 'failed', '❌ Sheet save fail: ' + e.message + ' — PDF toh bana lo');
+    return false;
+  }
+}
+
+function showStatus(id, type, msg) {
+  const el = document.getElementById(id);
+  el.className = 'sheet-status ' + type;
+  el.textContent = msg;
+  el.style.display = 'block';
+  if (type === 'saved') setTimeout(() => { el.style.display = 'none'; }, 5000);
+}
+
+/* ── DATE ── */
+function setTodayDate() {
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('sDate').value = today;
+  document.getElementById('eDate').value = today;
+  updateTotal();
+}
+
+/* ── TABS ── */
+function switchTab(name, el) {
+  ['bill','history','settings'].forEach(t => {
+    document.getElementById('tab-' + t).style.display = t === name ? 'block' : 'none';
+  });
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  if (name === 'history') renderHistory();
+}
+
+/* ── ITEMS ── */
+function addItem() {
+  const row = document.createElement('div');
+  row.className = 'item-row';
+  row.innerHTML = `
+    <input type="text" class="i-name" placeholder="Item naam">
+    <input type="number" class="i-qty" placeholder="1" oninput="updateTotal()">
+    <input type="number" class="i-price" placeholder="0" oninput="updateTotal()">
+    <button class="remove-btn" onclick="removeRow(this)" title="Hatao">✕</button>`;
+  document.getElementById('items-list').appendChild(row);
+  row.querySelector('.i-name').focus();
+}
+
+function removeRow(btn) {
+  const rows = document.querySelectorAll('.item-row');
+  if (rows.length === 1) { alert('Kam se kam ek item hona chahiye'); return; }
+  btn.parentElement.remove();
+  updateTotal();
+}
+
+function updateTotal() {
+  const s = new Date(document.getElementById('sDate').value);
+  const e = new Date(document.getElementById('eDate').value);
+  let days = 1;
+  if (s && e && !isNaN(s) && !isNaN(e) && e >= s) {
+    days = Math.ceil((e - s) / (1000 * 60 * 60 * 24)) + 1;
+  }
+  document.getElementById('days-info').textContent = days + ' din ka kiraya';
+  let total = 0;
+  document.querySelectorAll('.item-row').forEach(row => {
+    const q = parseFloat(row.querySelector('.i-qty').value) || 0;
+    const p = parseFloat(row.querySelector('.i-price').value) || 0;
+    total += q * p * days;
+  });
+  document.getElementById('live-total').textContent = total.toLocaleString('en-IN');
+  return { total, days };
+}
+
+/* ── CAMERA ── */
+function openCam() {
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
+    .then(s => { cameraStream = s; document.getElementById('video').srcObject = s; document.getElementById('camera-modal').style.display = 'flex'; })
+    .catch(() => alert('Camera permission nahi mila'));
+}
+function snap() {
+  const v = document.getElementById('video');
+  const c = document.createElement('canvas');
+  c.width = v.videoWidth; c.height = v.videoHeight;
+  c.getContext('2d').drawImage(v, 0, 0);
+  photos.push(c.toDataURL('image/jpeg', 0.8));
+  renderPhotoGrid();
+}
+function closeCam() {
+  if (cameraStream) cameraStream.getTracks().forEach(t => t.stop());
+  document.getElementById('camera-modal').style.display = 'none';
+}
+function handleGallery(input) {
+  Array.from(input.files).forEach(file => {
+    const r = new FileReader();
+    r.onload = e => { photos.push(e.target.result); renderPhotoGrid(); };
+    r.readAsDataURL(file);
+  });
+  input.value = '';
+}
+function renderPhotoGrid() {
+  const grid = document.getElementById('photo-grid');
+  grid.innerHTML = photos.map((src, i) => `
+    <div class="photo-thumb">
+      <img src="${src}" alt="Photo ${i+1}">
+      <button class="del-photo" onclick="photos.splice(${i},1);renderPhotoGrid()">✕</button>
+    </div>`).join('');
+}
+
+/* ── GENERATE BILL ── */
+async function generateBill() {
+  const name = document.getElementById('cName').value.trim();
+  if (!name) { alert('Client ka naam zaroori hai'); document.getElementById('cName').focus(); return; }
+  const { total, days } = updateTotal();
+  const phone = document.getElementById('cPhone').value.trim();
+  const start = document.getElementById('sDate').value;
+  const end = document.getElementById('eDate').value;
+
+  // ── Unique Bill Number: BP-YYYYMMDD-XXXX ──
+  const now = new Date();
+  const dateStr = now.getFullYear().toString() +
+    String(now.getMonth()+1).padStart(2,'0') +
+    String(now.getDate()).padStart(2,'0');
+  const invNo = 'BP-' + dateStr + '-' + String(invCounter).padStart(4,'0');
+  invCounter++;
+  localStorage.setItem('bairagi_inv_counter', invCounter);
+
+  const today = now.toLocaleDateString('en-IN');
+
+  // Collect items
+  let rows = [], items = [];
+  document.querySelectorAll('.item-row').forEach(row => {
+    const n = row.querySelector('.i-name').value.trim();
+    const q = parseFloat(row.querySelector('.i-qty').value) || 0;
+    const p = parseFloat(row.querySelector('.i-price').value) || 0;
+    if (n) {
+      const sub = q * p * days;
+      rows.push(`<tr><td>${n}</td><td>${q}</td><td>₹${p.toLocaleString('en-IN')}</td><td>${days}</td><td>₹${sub.toLocaleString('en-IN')}</td></tr>`);
+      items.push({ n, q, p });
+    }
+  });
+
+  // ── Populate printable invoice ──
+  document.getElementById('res-name').textContent = name;
+  document.getElementById('res-phone').textContent = phone || '—';
+  document.getElementById('res-bill-no').textContent = invNo;
+  document.getElementById('res-start').textContent = formatDate(start);
+  document.getElementById('res-end').textContent = formatDate(end);
+  document.getElementById('res-days').textContent = days;
+  document.getElementById('res-today').textContent = today;
+  document.getElementById('res-total').textContent = total.toLocaleString('en-IN');
+  document.getElementById('res-table').innerHTML = rows.join('');
+  document.getElementById('res-photos').innerHTML = photos.map(s => `<img src="${s}">`).join('');
+  document.getElementById('invoice-printable').style.display = 'block';
+  document.getElementById('action-bar').style.display = 'block';
+
+  // ── Save to local history ──
+  const billData = { invNo, name, phone, start, end, days, total, items, date: today };
+  history.unshift(billData);
+  if (history.length > 50) history.pop();
+  localStorage.setItem('bairagi_v2', JSON.stringify(history));
+
+  // ── Save to Google Sheet ──
+  saveToSheet(billData); // async, non-blocking
+
+  document.getElementById('invoice-printable').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function formatDate(d) {
+  if (!d) return '—';
+  const [y, m, day] = d.split('-');
+  return `${day}/${m}/${y}`;
+}
+
+/* ── HISTORY ── */
+function renderHistory() {
+  const el = document.getElementById('history-list');
+  if (!history.length) { el.innerHTML = '<div class="empty">Abhi koi bill nahi bana hai</div>'; return; }
+  el.innerHTML = history.map((b, i) => `
+    <div class="history-item">
+      <div>
+        <div class="hist-name">${b.name}</div>
+        <div class="hist-meta">${b.invNo || ''} &nbsp;·&nbsp; ${b.date} &nbsp;·&nbsp; ${b.days} din</div>
+        <div class="hist-meta">${b.phone || ''}</div>
+      </div>
+      <div>
+        <div class="hist-total">₹${(b.total||0).toLocaleString('en-IN')}</div>
+        <div class="hist-btns">
+          <button class="btn btn-ghost" style="padding:5px 12px;font-size:12px" onclick="loadBill(${i})">Edit</button>
+          <button class="btn btn-red" style="padding:5px 10px;font-size:12px" onclick="deleteBill(${i})">✕</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function loadBill(i) {
+  const b = history[i];
+  document.getElementById('cName').value = b.name;
+  document.getElementById('cPhone').value = b.phone || '';
+  document.getElementById('sDate').value = b.start;
+  document.getElementById('eDate').value = b.end;
+  const list = document.getElementById('items-list');
+  list.innerHTML = b.items.map(it => `
+    <div class="item-row">
+      <input type="text" class="i-name" value="${it.n}">
+      <input type="number" class="i-qty" value="${it.q}" oninput="updateTotal()">
+      <input type="number" class="i-price" value="${it.p}" oninput="updateTotal()">
+      <button class="remove-btn" onclick="removeRow(this)">✕</button>
+    </div>`).join('');
+  updateTotal();
+  switchTab('bill', document.querySelector('.tab-btn'));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function deleteBill(i) {
+  if (!confirm('Yeh bill delete karna chahte hain?')) return;
+  history.splice(i, 1);
+  localStorage.setItem('bairagi_v2', JSON.stringify(history));
+  renderHistory();
+}
+
+function clearHistory() {
+  if (!confirm('Poori local history delete karna chahte hain? Google Sheet pe data safe rahega.')) return;
+  history = [];
+  localStorage.setItem('bairagi_v2', '[]');
+  renderHistory();
+  alert('Local history saaf ho gayi.');
+}
+
+function clearAll() {
+  document.getElementById('cName').value = '';
+  document.getElementById('cPhone').value = '';
+  photos = [];
+  renderPhotoGrid();
+  document.getElementById('items-list').innerHTML = `
+    <div class="item-row">
+      <input type="text" class="i-name" placeholder="e.g. DSLR Camera">
+      <input type="number" class="i-qty" placeholder="1" oninput="updateTotal()">
+      <input type="number" class="i-price" placeholder="0" oninput="updateTotal()">
+      <button class="remove-btn" onclick="removeRow(this)">✕</button>
+    </div>`;
+  setTodayDate();
+  document.getElementById('invoice-printable').style.display = 'none';
+  document.getElementById('action-bar').style.display = 'none';
+  document.getElementById('sheet-status').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ── PDF ── */
+async function getPDF() {
+  const name = document.getElementById('cName').value || 'Customer';
+  const inv = document.getElementById('invoice-printable');
+  const origTransform = inv.style.transform;
+  inv.style.transform = 'none';
+  const canvas = await html2canvas(inv, { scale: 2, useCORS: true, windowHeight: inv.scrollHeight });
+  inv.style.transform = origTransform;
+  const pdf = new jspdf.jsPDF('p', 'mm', 'a4');
+  const w = pdf.internal.pageSize.getWidth();
+  const h = (canvas.height * w) / canvas.width;
+  const pageH = pdf.internal.pageSize.getHeight();
+  let yPos = 0;
+  while (yPos < h) {
+    if (yPos > 0) pdf.addPage();
+    pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, -yPos, w, h);
+    yPos += pageH;
+  }
+  const billNo = document.getElementById('res-bill-no').textContent || 'Bill';
+  return { pdf, name: `Bairagi_${name.replace(/[^a-zA-Z0-9]/g,'_')}_${billNo}.pdf` };
+}
+
+async function savePDF() {
+  const btn = event.target; btn.textContent = '⏳ Taiyaar ho raha hai...'; btn.disabled = true;
+  try { const d = await getPDF(); d.pdf.save(d.name); } catch(e) { alert('PDF mein problem aayi: ' + e.message); }
+  btn.textContent = '💾 PDF Download'; btn.disabled = false;
+}
+
+async function shareAsPDF() {
+  const btn = event.target; btn.textContent = '⏳ Share ho raha hai...'; btn.disabled = true;
+  try {
+    const d = await getPDF();
+    const blob = d.pdf.output('blob');
+    const file = new File([blob], d.name, { type: 'application/pdf' });
+    if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: 'Bairagi Production Invoice' });
+    } else {
+      d.pdf.save(d.name);
+      alert('Share ke liye PDF download ho gaya');
+    }
+  } catch(e) { alert('Error: ' + e.message); }
+  btn.textContent = '📤 WhatsApp Share'; btn.disabled = false;
+}
+</script>
+
+<!-- SPARKLE CANVAS ANIMATION -->
+<script>
+(function(){
+  const canvas = document.getElementById('sparkle-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H;
+  function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function rand(a,b){ return Math.random()*(b-a)+a; }
+
+  function drawCamera(ctx){
+    ctx.beginPath(); ctx.roundRect(-38,-24,76,48,6); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0,4,16,0,Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0,4,9,0,Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(-12,-34,24,12,3); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(16,-30,10,7,2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(20,-28,3,0,Math.PI*2); ctx.stroke();
+  }
+
+  function drawLens(ctx){
+    ctx.beginPath(); ctx.arc(0,0,32,0,Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0,0,24,0,Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0,0,14,0,Math.PI*2); ctx.stroke();
+    for(let i=0;i<8;i++){
+      const a=(i/8)*Math.PI*2;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a)*14,Math.sin(a)*14);
+      ctx.lineTo(Math.cos(a)*24,Math.sin(a)*24);
+      ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(0,0,30,0,Math.PI*2); ctx.stroke();
+  }
+
+  function drawGimbal(ctx){
+    ctx.beginPath(); ctx.moveTo(0,38); ctx.lineTo(0,-8); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(-8,28,16,18,4); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-28,0); ctx.lineTo(28,0); ctx.stroke();
+    ctx.beginPath(); ctx.arc(-20,0,12,Math.PI*0.5,Math.PI*1.5); ctx.stroke();
+    ctx.beginPath(); ctx.arc(20,0,12,-Math.PI*0.5,Math.PI*0.5); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(-14,-22,28,16,3); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0,-14,5,0,Math.PI*2); ctx.stroke();
+  }
+
+  function drawTripod(ctx){
+    ctx.beginPath(); ctx.roundRect(-18,-36,36,10,3); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,-26); ctx.lineTo(0,2); ctx.stroke();
+    [[-28,40],[-2,40],[24,40]].forEach(([x,y])=>{
+      ctx.beginPath(); ctx.moveTo(0,2); ctx.lineTo(x,y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x-5,y); ctx.lineTo(x+5,y); ctx.stroke();
+    });
+  }
+
+  const DRAWERS = [drawCamera, drawLens, drawGimbal, drawTripod];
+
+  class Icon {
+    constructor(init){
+      this.x = rand(40, W-40);
+      this.y = init ? rand(-60, H+60) : H + 80;
+      this.scale = rand(0.55, 1.0);
+      this.alpha = 0;
+      this.maxAlpha = rand(0.04, 0.10);
+      this.vy = -rand(0.12, 0.38);
+      this.vx = rand(-0.08, 0.08);
+      this.angle = rand(-0.2, 0.2);
+      this.rotSpeed = rand(-0.0008, 0.0008);
+      this.drawer = DRAWERS[Math.floor(rand(0, DRAWERS.length))];
+      this.fadeState = 'in';
+      this.fadeSpeed = rand(0.003, 0.008);
+      if (init) { this.alpha = rand(0, this.maxAlpha); }
+    }
+    update(){
+      this.x += this.vx; this.y += this.vy; this.angle += this.rotSpeed;
+      if(this.fadeState==='in'){ this.alpha += this.fadeSpeed; if(this.alpha >= this.maxAlpha) this.fadeState = 'hold'; }
+      else if(this.fadeState==='hold'){ if(this.y < H*0.3) this.fadeState = 'out'; }
+      else { this.alpha -= this.fadeSpeed*0.7; }
+      if(this.y < -120 || this.alpha < 0){
+        this.x = rand(40, W-40); this.y = H + 80;
+        this.scale = rand(0.55, 1.0); this.alpha = 0; this.maxAlpha = rand(0.04, 0.10);
+        this.vy = -rand(0.12, 0.38); this.vx = rand(-0.08, 0.08);
+        this.angle = rand(-0.2, 0.2); this.rotSpeed = rand(-0.0008, 0.0008);
+        this.drawer = DRAWERS[Math.floor(rand(0, DRAWERS.length))];
+        this.fadeState = 'in';
+      }
+    }
+    draw(){
+      ctx.save();
+      ctx.translate(this.x, this.y);
+      ctx.rotate(this.angle);
+      ctx.scale(this.scale, this.scale);
+      ctx.globalAlpha = Math.max(0, this.alpha);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.2 / this.scale;
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      this.drawer(ctx);
+      ctx.restore();
+    }
+  }
+
+  const icons = Array.from({length: 18}, () => new Icon(true));
+  function animate(){ ctx.clearRect(0,0,W,H); icons.forEach(ic=>{ ic.update(); ic.draw(); }); requestAnimationFrame(animate); }
+  animate();
+})();
+</script>
+</body>
+</html>
